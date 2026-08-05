@@ -1,0 +1,1592 @@
+{
+  "name": "Reservas de Espacios y Recursos - Flujo tipo Cascada",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reserva-solicitud",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "51c07818-0c60-4dce-82bc-769f509f8761",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        336,
+        800
+      ],
+      "webhookId": "b5cbbaad-3a3c-40ce-9dab-edbe0e07ed9e"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p1",
+              "name": "tipo_recurso",
+              "value": "={{$json.body.tipo_recurso}}",
+              "type": "string"
+            },
+            {
+              "id": "p2",
+              "name": "recurso_id",
+              "value": "={{$json.body.recurso_id}}",
+              "type": "number"
+            },
+            {
+              "id": "p3",
+              "name": "solicitante",
+              "value": "={{$json.body.solicitante}}",
+              "type": "string"
+            },
+            {
+              "id": "p4",
+              "name": "solicitante_email",
+              "value": "={{$json.body.solicitante_email}}",
+              "type": "string"
+            },
+            {
+              "id": "p5",
+              "name": "motivo",
+              "value": "={{$json.body.motivo}}",
+              "type": "string"
+            },
+            {
+              "id": "p6",
+              "name": "hora_inicio",
+              "value": "={{$json.body.hora_inicio}}",
+              "type": "string"
+            },
+            {
+              "id": "p7",
+              "name": "hora_fin",
+              "value": "={{$json.body.hora_fin}}",
+              "type": "string"
+            },
+            {
+              "id": "p8",
+              "name": "prioridad",
+              "value": "={{$json.body.prioridad}}",
+              "type": "string"
+            },
+            {
+              "id": "p9",
+              "name": "canal_notificacion",
+              "value": "={{$json.body.canal_notificacion}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ab9dd269-61f2-413f-b8db-939cf0cfdb7f",
+      "name": "preparar reserva",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        560,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "t1",
+                    "leftValue": "={{$json.tipo_recurso}}",
+                    "rightValue": "sala",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Sala"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "t2",
+                    "leftValue": "={{$json.tipo_recurso}}",
+                    "rightValue": "vehiculo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Vehiculo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "t3",
+                    "leftValue": "={{$json.tipo_recurso}}",
+                    "rightValue": "equipo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Equipo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "t4",
+                    "leftValue": "={{$json.tipo_recurso}}",
+                    "rightValue": "espacio_exterior",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Espacio exterior"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "t5",
+                    "leftValue": "={{$json.tipo_recurso}}",
+                    "rightValue": "otro",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Otro"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7352f2e3-af69-4439-9724-b6bf8236ccd5",
+      "name": "Clasificar tipo de recurso",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        800,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s1",
+              "name": "duracion_maxima_horas",
+              "value": 4,
+              "type": "number"
+            },
+            {
+              "id": "s2",
+              "name": "requiere_aprobacion",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7a387b4c-e2d7-41cf-a676-eafa3a18a8c1",
+      "name": "Asignar reglas Sala",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1008,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "v1",
+              "name": "duracion_maxima_horas",
+              "value": 8,
+              "type": "number"
+            },
+            {
+              "id": "v2",
+              "name": "requiere_aprobacion",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "372bf308-957f-4999-91fa-8132928a436e",
+      "name": "Asignar reglas Vehiculo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1008,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e1",
+              "name": "duracion_maxima_horas",
+              "value": 24,
+              "type": "number"
+            },
+            {
+              "id": "e2",
+              "name": "requiere_aprobacion",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ebb972d3-0407-44b5-91c7-33fe548056ec",
+      "name": "Asignar reglas Equipo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1008,
+        832
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "x1",
+              "name": "duracion_maxima_horas",
+              "value": 6,
+              "type": "number"
+            },
+            {
+              "id": "x2",
+              "name": "requiere_aprobacion",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "053643e9-c6c0-42a8-8e38-932f5cf98061",
+      "name": "Asignar reglas Espacio exterior",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1008,
+        992
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "o1",
+              "name": "duracion_maxima_horas",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "o2",
+              "name": "requiere_aprobacion",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f0721a54-a6cb-4597-9703-10515f22b4e7",
+      "name": "Asignar reglas Otro",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1008,
+        1152
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "pr1",
+                    "leftValue": "={{$('preparar reserva').item.json.prioridad}}",
+                    "rightValue": "critica",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Critica"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "pr2",
+                    "leftValue": "={{$('preparar reserva').item.json.prioridad}}",
+                    "rightValue": "alta",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Alta"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "pr3",
+                    "leftValue": "={{$('preparar reserva').item.json.prioridad}}",
+                    "rightValue": "normal",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Normal"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "pr4",
+                    "leftValue": "={{$('preparar reserva').item.json.prioridad}}",
+                    "rightValue": "respaldo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Respaldo"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "305f9ff6-2c43-4567-ba67-f688c2e1057e",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1232,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pc1",
+              "name": "sla_aprobacion_horas",
+              "value": 1,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8bc7153c-2c05-41c8-bce6-927867b15851",
+      "name": "Prioridad Critica",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1456,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pa1",
+              "name": "sla_aprobacion_horas",
+              "value": 4,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b5ebb6c6-a6dc-497a-b6b5-aaacc20fe123",
+      "name": "Prioridad Alta",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1456,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pn1",
+              "name": "sla_aprobacion_horas",
+              "value": 24,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "04b0bb3e-326c-4fc1-8962-a3fe75b549e2",
+      "name": "Prioridad Normal",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1456,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pr5",
+              "name": "sla_aprobacion_horas",
+              "value": 48,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "93418e51-592c-4d6e-84fb-1ce5f620adcf",
+      "name": "Prioridad Respaldo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1456,
+        1040
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "cn1",
+                    "leftValue": "={{$('preparar reserva').item.json.canal_notificacion}}",
+                    "rightValue": "email",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Email"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "cn2",
+                    "leftValue": "={{$('preparar reserva').item.json.canal_notificacion}}",
+                    "rightValue": "slack",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Slack"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "cn3",
+                    "leftValue": "={{$('preparar reserva').item.json.canal_notificacion}}",
+                    "rightValue": "hibrido",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Hibrido"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "cn4",
+                    "leftValue": "={{$('preparar reserva').item.json.canal_notificacion}}",
+                    "rightValue": "otro",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Otro"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "df522739-f177-485e-8967-553fef77e59c",
+      "name": "Definir canal de notificacion",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1680,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ne1",
+              "name": "canal_asignado",
+              "value": "email",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "edd02176-04b2-4eee-ae66-01848e59dbeb",
+      "name": "Notificar Email",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1888,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ns1",
+              "name": "canal_asignado",
+              "value": "slack",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dd9e3197-f9c5-4b30-ba88-76c7cef8d777",
+      "name": "Notificar Slack",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1888,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "nh1",
+              "name": "canal_asignado",
+              "value": "email_y_slack",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f0a5ce64-8e6d-410d-9f7c-f32e8cd5cdb2",
+      "name": "Notificar Hibrido",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1888,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "no1",
+              "name": "canal_asignado",
+              "value": "sin_notificacion",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6d541038-d593-4738-b31a-fb6916cf7c70",
+      "name": "Edit Fields2",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1888,
+        1040
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "co1",
+              "name": "tipo_recurso",
+              "value": "={{$('preparar reserva').item.json.tipo_recurso}}",
+              "type": "string"
+            },
+            {
+              "id": "co2",
+              "name": "recurso_id",
+              "value": "={{$('preparar reserva').item.json.recurso_id}}",
+              "type": "number"
+            },
+            {
+              "id": "co3",
+              "name": "solicitante",
+              "value": "={{$('preparar reserva').item.json.solicitante}}",
+              "type": "string"
+            },
+            {
+              "id": "co4",
+              "name": "solicitante_email",
+              "value": "={{$('preparar reserva').item.json.solicitante_email}}",
+              "type": "string"
+            },
+            {
+              "id": "co5",
+              "name": "motivo",
+              "value": "={{$('preparar reserva').item.json.motivo}}",
+              "type": "string"
+            },
+            {
+              "id": "co6",
+              "name": "hora_inicio",
+              "value": "={{$('preparar reserva').item.json.hora_inicio}}",
+              "type": "string"
+            },
+            {
+              "id": "co7",
+              "name": "hora_fin",
+              "value": "={{$('preparar reserva').item.json.hora_fin}}",
+              "type": "string"
+            },
+            {
+              "id": "co8",
+              "name": "prioridad",
+              "value": "={{$('preparar reserva').item.json.prioridad}}",
+              "type": "string"
+            },
+            {
+              "id": "co9",
+              "name": "canal_asignado",
+              "value": "={{$json.canal_asignado}}",
+              "type": "string"
+            },
+            {
+              "id": "co10",
+              "name": "estado",
+              "value": "confirmada",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f4cd601c-915a-4d05-8b7a-734f4d7d1bbf",
+      "name": "Consolidar reserva",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2112,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO reservas (recurso_id, solicitante, solicitante_email, motivo, hora_inicio, hora_fin, estado, prioridad, canal_notificacion) VALUES ({{$json.recurso_id}}, '{{$json.solicitante}}', '{{$json.solicitante_email}}', '{{$json.motivo}}', '{{$json.hora_inicio}}'::timestamp, '{{$json.hora_fin}}'::timestamp, '{{$json.estado}}', '{{$json.prioridad}}', '{{$json.canal_asignado}}') RETURNING id;",
+        "options": {}
+      },
+      "id": "a9e4fa96-ee93-4711-86ec-1df297214fb2",
+      "name": "Execute a SQL query",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        2336,
+        800
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "Cd5lVVViRD2NyZAd",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reserva-actualizacion",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "d0d7910c-5fb2-4f17-a1ba-d0b515e777d3",
+      "name": "Webhook1",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        288,
+        1392
+      ],
+      "webhookId": "441c2d51-132f-44c5-989d-f0ad36388e0a"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ef79dc16-a823-4a16-a0ba-f7484e10dc2e",
+              "name": "id",
+              "value": "={{$json.body.id}}",
+              "type": "string"
+            },
+            {
+              "id": "f5aa005f-399a-485a-a14c-74571997c855",
+              "name": "estado",
+              "value": "={{$json.body.estado}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "1600b0b2-0813-4076-9d23-746172a9280b",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        512,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1aNsdN9FSz5pRhQa493l-au8VyPAWnlPGNyJ4k5jK09k",
+          "mode": "list",
+          "cachedResultName": "calendario-de-reservas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aNsdN9FSz5pRhQa493l-au8VyPAWnlPGNyJ4k5jK09k/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1672056583,
+          "mode": "list",
+          "cachedResultName": "Calendario de Reservas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aNsdN9FSz5pRhQa493l-au8VyPAWnlPGNyJ4k5jK09k/edit#gid=1672056583"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Webhook1').item.json.body.id }}",
+            "estado": "={{ $('Webhook1').item.json.body.estado }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tipo_recurso",
+              "displayName": "tipo_recurso",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "recurso_id",
+              "displayName": "recurso_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "solicitante",
+              "displayName": "solicitante",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "solicitante_email",
+              "displayName": "solicitante_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "motivo",
+              "displayName": "motivo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "hora_inicio",
+              "displayName": "hora_inicio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "hora_fin",
+              "displayName": "hora_fin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "prioridad",
+              "displayName": "prioridad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "canal",
+              "displayName": "canal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "ecae098a-b01d-4edf-bc7e-827973f09ac5",
+      "name": "Update row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        704,
+        1392
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "mAoS15jYIuFwa1bi",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1aNsdN9FSz5pRhQa493l-au8VyPAWnlPGNyJ4k5jK09k",
+          "mode": "list",
+          "cachedResultName": "calendario-de-reservas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aNsdN9FSz5pRhQa493l-au8VyPAWnlPGNyJ4k5jK09k/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1672056583,
+          "mode": "list",
+          "cachedResultName": "Calendario de Reservas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aNsdN9FSz5pRhQa493l-au8VyPAWnlPGNyJ4k5jK09k/edit#gid=1672056583"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{$json.id}}",
+            "tipo_recurso": "={{$('Consolidar reserva').item.json.tipo_recurso}}",
+            "recurso_id": "={{$('Consolidar reserva').item.json.recurso_id}}",
+            "solicitante": "={{$('Consolidar reserva').item.json.solicitante}}",
+            "solicitante_email": "={{$('Consolidar reserva').item.json.solicitante_email}}",
+            "hora_inicio": "={{$('Consolidar reserva').item.json.hora_inicio}}",
+            "motivo": "={{$('Consolidar reserva').item.json.motivo}}",
+            "hora_fin": "={{$('Consolidar reserva').item.json.hora_fin}}",
+            "prioridad": "={{$('Consolidar reserva').item.json.prioridad}}",
+            "canal": "={{$('Consolidar reserva').item.json.canal_asignado}}",
+            "estado": "={{$('Consolidar reserva').item.json.estado}}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tipo_recurso",
+              "displayName": "tipo_recurso",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "recurso_id",
+              "displayName": "recurso_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "solicitante",
+              "displayName": "solicitante",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "solicitante_email",
+              "displayName": "solicitante_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "motivo",
+              "displayName": "motivo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hora_inicio",
+              "displayName": "hora_inicio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hora_fin",
+              "displayName": "hora_fin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prioridad",
+              "displayName": "prioridad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "canal",
+              "displayName": "canal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2544,
+        800
+      ],
+      "id": "bb2ac142-5cf4-4ac3-8da4-580d78c10777",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "mAoS15jYIuFwa1bi",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "preparar reserva",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "preparar reserva": {
+      "main": [
+        [
+          {
+            "node": "Clasificar tipo de recurso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clasificar tipo de recurso": {
+      "main": [
+        [
+          {
+            "node": "Asignar reglas Sala",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Asignar reglas Vehiculo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Asignar reglas Equipo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Asignar reglas Espacio exterior",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Asignar reglas Otro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Asignar reglas Sala": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Asignar reglas Vehiculo": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Asignar reglas Equipo": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Asignar reglas Espacio exterior": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Asignar reglas Otro": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Prioridad Critica",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prioridad Alta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prioridad Normal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prioridad Respaldo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prioridad Critica": {
+      "main": [
+        [
+          {
+            "node": "Definir canal de notificacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prioridad Alta": {
+      "main": [
+        [
+          {
+            "node": "Definir canal de notificacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prioridad Normal": {
+      "main": [
+        [
+          {
+            "node": "Definir canal de notificacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prioridad Respaldo": {
+      "main": [
+        [
+          {
+            "node": "Definir canal de notificacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Definir canal de notificacion": {
+      "main": [
+        [
+          {
+            "node": "Notificar Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notificar Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notificar Hibrido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notificar Email": {
+      "main": [
+        [
+          {
+            "node": "Consolidar reserva",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notificar Slack": {
+      "main": [
+        [
+          {
+            "node": "Consolidar reserva",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notificar Hibrido": {
+      "main": [
+        [
+          {
+            "node": "Consolidar reserva",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Consolidar reserva",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consolidar reserva": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "72ec4b76-8609-4834-8455-c7b228e0dd5d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "08a7313645990e0c687e60b67b0ccfd0832b11612d084f66273d1823b3c4e7e4"
+  },
+  "nodeGroups": [],
+  "id": "cftrSkMHRLedZoBG",
+  "tags": []
+}

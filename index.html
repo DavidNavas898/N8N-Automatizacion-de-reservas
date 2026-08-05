@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Reservas — Ficha de solicitud</title>
+  <meta name="description" content="Solicita la reserva de salas, vehículos y equipos compartidos." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="board">
+    <header class="masthead">
+      <span class="masthead__eyebrow">Panel interno · Gestión de recursos compartidos</span>
+      <h1 class="masthead__title">Central de Reservas</h1>
+      <p class="masthead__sub">Salas, vehículos, equipos y espacios — completa la ficha y queda en cola de confirmación.</p>
+    </header>
+
+    <main class="ticket" id="ticket">
+      <div class="ticket__perforation" aria-hidden="true"></div>
+
+      <div class="ticket__head">
+        <span class="ticket__label">Ficha de reserva</span>
+        <span class="ticket__number" id="ticketNumber">N.º ------</span>
+      </div>
+
+      <form id="reservationForm" class="form" novalidate>
+        <fieldset class="form__group">
+          <legend class="form__legend"><span class="legend__num">01</span> Qué necesitas reservar</legend>
+
+          <div class="chip-row" data-field="tipo_recurso" role="radiogroup" aria-label="Tipo de recurso">
+            <button type="button" class="chip" data-value="sala">Sala</button>
+            <button type="button" class="chip" data-value="vehiculo">Vehículo</button>
+            <button type="button" class="chip" data-value="equipo">Equipo</button>
+            <button type="button" class="chip" data-value="espacio_exterior">Espacio exterior</button>
+            <button type="button" class="chip" data-value="otro">Otro</button>
+          </div>
+
+          <label class="field">
+            <span class="field__label">ID del recurso</span>
+            <input type="number" name="recurso_id" min="1" required placeholder="Ej. 3" />
+          </label>
+        </fieldset>
+
+        <fieldset class="form__group">
+          <legend class="form__legend"><span class="legend__num">02</span> Quién solicita</legend>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field__label">Nombre</span>
+              <input type="text" name="solicitante" required placeholder="Nombre y apellido" />
+            </label>
+            <label class="field">
+              <span class="field__label">Correo</span>
+              <input type="email" name="solicitante_email" required placeholder="tucorreo@empresa.com" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__group">
+          <legend class="form__legend"><span class="legend__num">03</span> Cuándo</legend>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field__label">Inicio</span>
+              <input type="datetime-local" name="hora_inicio" required />
+            </label>
+            <label class="field">
+              <span class="field__label">Fin</span>
+              <input type="datetime-local" name="hora_fin" required />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field__label">Motivo</span>
+            <textarea name="motivo" rows="3" required placeholder="Ej. Reunión de planeación trimestral"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset class="form__group">
+          <legend class="form__legend"><span class="legend__num">04</span> Prioridad</legend>
+
+          <div class="chip-row chip-row--priority" data-field="prioridad" role="radiogroup" aria-label="Prioridad">
+            <button type="button" class="chip chip--critica" data-value="critica">Crítica</button>
+            <button type="button" class="chip chip--alta" data-value="alta">Alta</button>
+            <button type="button" class="chip chip--normal" data-value="normal">Normal</button>
+            <button type="button" class="chip chip--respaldo" data-value="respaldo">Respaldo</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__group">
+          <legend class="form__legend"><span class="legend__num">05</span> Cómo te avisamos</legend>
+
+          <div class="chip-row" data-field="canal_notificacion" role="radiogroup" aria-label="Canal de notificación">
+            <button type="button" class="chip" data-value="email">Email</button>
+            <button type="button" class="chip" data-value="slack">Slack</button>
+            <button type="button" class="chip" data-value="hibrido">Ambos</button>
+            <button type="button" class="chip" data-value="otro">Ninguno</button>
+          </div>
+        </fieldset>
+
+        <div class="form__footer">
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span id="submitBtnText">Enviar solicitud</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="stamp" id="stamp" aria-hidden="true">ENVIADO</div>
+    </main>
+
+    <section class="ticket ticket--update" id="updateTicket" aria-labelledby="updateTicketLabel">
+      <div class="ticket__perforation" aria-hidden="true"></div>
+
+      <div class="ticket__head">
+        <span class="ticket__label" id="updateTicketLabel">Actualizar estado de una reserva</span>
+        <span class="ticket__number" id="updateTicketNumber">N.º ------</span>
+      </div>
+
+      <form id="updateForm" class="form form--compact" novalidate>
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">ID de la reserva</span>
+            <input type="number" name="id" min="1" required placeholder="Ej. 128" />
+          </label>
+
+          <div class="field">
+            <span class="field__label">Nuevo estado</span>
+            <div class="chip-row" data-field="estado" role="radiogroup" aria-label="Nuevo estado de la reserva">
+              <button type="button" class="chip chip--confirmada" data-value="confirmada">Confirmada</button>
+              <button type="button" class="chip chip--cancelada" data-value="cancelada">Cancelada</button>
+              <button type="button" class="chip chip--finalizada" data-value="finalizada">Finalizada</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form__footer">
+          <p class="form__status" id="updateStatus" role="status" aria-live="polite"></p>
+          <button type="submit" class="submit-btn submit-btn--update" id="updateSubmitBtn">
+            <span id="updateSubmitBtnText">Actualizar estado</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="stamp" id="updateStamp" aria-hidden="true">ACTUALIZADO</div>
+    </section>
+
+    <button
+      class="settings-toggle"
+      id="settingsToggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="settingsPanel"
+    >
+      ⚙ Configurar webhooks
+    </button>
+
+    <aside class="settings-panel" id="settingsPanel" hidden>
+      <label class="field">
+        <span class="field__label">Webhook de solicitud (crear reserva)</span>
+        <input
+          type="url"
+          id="webhookUrlInput"
+          placeholder="https://tu-instancia-n8n.com/webhook/reserva-solicitud"
+        />
+      </label>
+      <label class="field">
+        <span class="field__label">Webhook de actualización (cambiar estado)</span>
+        <input
+          type="url"
+          id="updateWebhookUrlInput"
+          placeholder="https://tu-instancia-n8n.com/webhook/reserva-actualizacion"
+        />
+      </label>
+      <button type="button" class="settings-save" id="settingsSave">Guardar</button>
+      <p class="settings-hint">Se guarda solo en este navegador (localStorage).</p>
+    </aside>
+
+    <footer class="foot-note">Los campos se envían tal cual a cada webhook de n8n como JSON.</footer>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
