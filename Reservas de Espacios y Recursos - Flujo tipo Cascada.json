@@ -1253,6 +1253,29 @@
           "name": "Google Sheets account"
         }
       }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Consolidar reserva').item.json.solicitante_email }}",
+        "subject": "=Motivo de reserva: {{ $('Consolidar reserva').item.json.motivo }}",
+        "message": "=Confirmacion del motivo de tu reserva: {{ $('Consolidar reserva').item.json.motivo }} con fecha de inicio: {{ $('Consolidar reserva').item.json.hora_inicio }} hasta: {{ $('Consolidar reserva').item.json.hora_fin }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2752,
+        800
+      ],
+      "id": "cda7be20-49dd-4f6d-8e65-06c47cb0d677",
+      "name": "Send a message",
+      "webhookId": "265bb288-0570-4692-844a-cc4891f52db3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "yALHgMDOZ9T8Soh4",
+          "name": "Gmail account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -1573,6 +1596,17 @@
       "main": [
         []
       ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -1581,7 +1615,7 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "72ec4b76-8609-4834-8455-c7b228e0dd5d",
+  "versionId": "399c0a5d-371c-4908-b348-f1fe8ce3a2f4",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "08a7313645990e0c687e60b67b0ccfd0832b11612d084f66273d1823b3c4e7e4"
